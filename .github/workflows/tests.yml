@@ -15,10 +15,17 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+      - name: Test directory guards with offline doubles
+        shell: pwsh
+        run: ./tests/Test-DirectoryOffline.ps1
+      - name: Check Windows PowerShell 5.1 compatibility
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/Test-DirectoryOffline.ps1
       - name: Parse PowerShell tools without running guest setup
         shell: pwsh
         run: |
-          foreach ($file in Get-ChildItem tools -Filter '*.ps1') {
+          foreach ($file in Get-ChildItem tools,tests -Filter '*.ps1') {
             $tokens=$null; $parseErrors=$null
             [System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$parseErrors) | Out-Null
             if ($parseErrors) { $parseErrors; exit 1 }
