@@ -11,3 +11,4 @@
     {"name": "RH-LAB-CL01", "role": "client", "address": "10.77.0.20", "ram_gib": 4, "disk_gib": 64, "cpus": 2}
   ]
 }
+
